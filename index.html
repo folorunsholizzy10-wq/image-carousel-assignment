@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #image-container {
+            width: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 1);
+            margin-top: 10vh;
+        }
+
+        #image-slide {
+            display: flex;
+            transition: transform 0 4s ease-in-out;
+        }
+
+        img {
+            width: 300px;
+            height: 70vh;
+            object-fit: cover;
+        }
+
+        button {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            font-size: 20px;
+        }
+
+        button:hover {
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="image-container">
+        <div id="image-slide">
+            <img src="cool.jpg" alt="" id="slide">
+        </div>
+        <button
+            onclick="previous()">previous</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button onclick="next()">next</button>
+    </section>
+</body>
+
+</html>
+<script>
+    let imageMove = document.getElementById('image-slide')
+    let slideImages = document.getElementById('slide')
+    let counter = 1
+    let imgArray = ['cool.jpg', 'cutiee.jpg', 'cyber.jpg', 'girlee.jpg', 'dark.jpg']
+    function next() {
+        if (counter === imgArray.length - 1) {
+            counter = 0;
+        } else {
+            counter++;
+        }
+        slideImages.src = imgArray[counter];
+    }
+
+    function previous() {
+        if (counter === 0) {
+            counter = imgArray.length - 1;
+        } else {
+            counter--;
+        }
+        slideImages.src = imgArray[counter];
+    }
+
+</script>
